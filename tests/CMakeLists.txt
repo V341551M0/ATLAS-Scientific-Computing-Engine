@@ -27,6 +27,7 @@ add_executable(atlas_tests
     unit/calculus_integration_test.cpp
     unit/calculus_multivariable_test.cpp
     unit/numerical_roots_test.cpp
+    unit/numerical_interpolation_test.cpp
 )
 target_link_libraries(atlas_tests PRIVATE ${ATLAS_LIBRARIES} GTest::gtest_main)
 
