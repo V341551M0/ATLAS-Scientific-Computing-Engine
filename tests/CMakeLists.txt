@@ -14,6 +14,7 @@ endif()
 add_executable(atlas_tests
     unit/core_version_test.cpp
     unit/core_error_test.cpp
+    unit/core_format_test.cpp
 )
 target_link_libraries(atlas_tests PRIVATE atlas_core GTest::gtest_main)
 
