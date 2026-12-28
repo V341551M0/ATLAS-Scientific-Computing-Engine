@@ -71,10 +71,15 @@ add_library(atlas_linear_algebra STATIC
 )
 target_link_libraries(atlas_linear_algebra PUBLIC atlas_math)
 
-add_executable(atlas src/cli/main.cpp)
-target_link_libraries(atlas PRIVATE atlas_linear_algebra)
+add_library(atlas_calculus STATIC
+    src/calculus/differentiation.cpp
+)
+target_link_libraries(atlas_calculus PUBLIC atlas_linear_algebra)
 
-set(ATLAS_LIBRARIES atlas_core atlas_math atlas_linear_algebra)
+add_executable(atlas src/cli/main.cpp)
+target_link_libraries(atlas PRIVATE atlas_calculus)
+
+set(ATLAS_LIBRARIES atlas_core atlas_math atlas_linear_algebra atlas_calculus)
 
 if(ATLAS_ENABLE_DATABASE)
     add_subdirectory(src/database)
