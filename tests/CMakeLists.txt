@@ -32,6 +32,7 @@ add_executable(atlas_tests
     unit/statistics_descriptive_test.cpp
     unit/statistics_distributions_test.cpp
     unit/optimization_test.cpp
+    unit/differential_equations_ode_test.cpp
 )
 target_link_libraries(atlas_tests PRIVATE ${ATLAS_LIBRARIES} GTest::gtest_main)
 

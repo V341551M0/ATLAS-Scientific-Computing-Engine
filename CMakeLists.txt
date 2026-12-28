@@ -96,12 +96,18 @@ add_library(atlas_optimization STATIC
 )
 target_link_libraries(atlas_optimization PUBLIC atlas_linear_algebra)
 
+add_library(atlas_differential_equations STATIC
+    src/differential_equations/ode.cpp
+)
+target_link_libraries(atlas_differential_equations PUBLIC atlas_linear_algebra)
+
 add_executable(atlas src/cli/main.cpp)
 target_link_libraries(atlas PRIVATE atlas_calculus atlas_numerical_methods atlas_statistics
-    atlas_optimization)
+    atlas_optimization atlas_differential_equations)
 
 set(ATLAS_LIBRARIES atlas_core atlas_math atlas_linear_algebra atlas_calculus
-    atlas_numerical_methods atlas_statistics atlas_optimization)
+    atlas_numerical_methods atlas_statistics atlas_optimization
+    atlas_differential_equations)
 
 if(ATLAS_ENABLE_DATABASE)
     add_subdirectory(src/database)
