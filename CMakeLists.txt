@@ -55,10 +55,15 @@ target_include_directories(atlas_core PUBLIC
 )
 target_link_libraries(atlas_core PUBLIC atlas_options Threads::Threads)
 
-add_executable(atlas src/cli/main.cpp)
-target_link_libraries(atlas PRIVATE atlas_core)
+add_library(atlas_math STATIC
+    src/math/elementary.cpp
+)
+target_link_libraries(atlas_math PUBLIC atlas_core)
 
-set(ATLAS_LIBRARIES atlas_core)
+add_executable(atlas src/cli/main.cpp)
+target_link_libraries(atlas PRIVATE atlas_math)
+
+set(ATLAS_LIBRARIES atlas_core atlas_math)
 
 if(ATLAS_ENABLE_DATABASE)
     add_subdirectory(src/database)

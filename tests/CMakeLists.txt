@@ -17,8 +17,9 @@ add_executable(atlas_tests
     unit/core_format_test.cpp
     unit/core_logger_test.cpp
     unit/core_config_test.cpp
+    unit/math_foundation_test.cpp
 )
-target_link_libraries(atlas_tests PRIVATE atlas_core GTest::gtest_main)
+target_link_libraries(atlas_tests PRIVATE ${ATLAS_LIBRARIES} GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(atlas_tests DISCOVERY_TIMEOUT 30)
