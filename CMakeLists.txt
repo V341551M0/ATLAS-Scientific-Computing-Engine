@@ -74,6 +74,7 @@ target_link_libraries(atlas_linear_algebra PUBLIC atlas_math)
 add_library(atlas_calculus STATIC
     src/calculus/differentiation.cpp
     src/calculus/integration.cpp
+    src/calculus/multivariable.cpp
 )
 target_link_libraries(atlas_calculus PUBLIC atlas_linear_algebra)
 
