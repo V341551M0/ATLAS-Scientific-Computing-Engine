@@ -87,6 +87,7 @@ target_link_libraries(atlas_numerical_methods PUBLIC atlas_linear_algebra)
 
 add_library(atlas_statistics STATIC
     src/statistics/descriptive.cpp
+    src/statistics/distributions.cpp
 )
 target_link_libraries(atlas_statistics PUBLIC atlas_linear_algebra)
 

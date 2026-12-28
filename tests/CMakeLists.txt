@@ -30,6 +30,7 @@ add_executable(atlas_tests
     unit/numerical_interpolation_test.cpp
     unit/numerical_least_squares_test.cpp
     unit/statistics_descriptive_test.cpp
+    unit/statistics_distributions_test.cpp
 )
 target_link_libraries(atlas_tests PRIVATE ${ATLAS_LIBRARIES} GTest::gtest_main)
 
