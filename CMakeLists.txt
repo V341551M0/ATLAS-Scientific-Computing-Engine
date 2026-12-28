@@ -78,10 +78,16 @@ add_library(atlas_calculus STATIC
 )
 target_link_libraries(atlas_calculus PUBLIC atlas_linear_algebra)
 
-add_executable(atlas src/cli/main.cpp)
-target_link_libraries(atlas PRIVATE atlas_calculus)
+add_library(atlas_numerical_methods STATIC
+    src/numerical_methods/roots.cpp
+)
+target_link_libraries(atlas_numerical_methods PUBLIC atlas_linear_algebra)
 
-set(ATLAS_LIBRARIES atlas_core atlas_math atlas_linear_algebra atlas_calculus)
+add_executable(atlas src/cli/main.cpp)
+target_link_libraries(atlas PRIVATE atlas_calculus atlas_numerical_methods)
+
+set(ATLAS_LIBRARIES atlas_core atlas_math atlas_linear_algebra atlas_calculus
+    atlas_numerical_methods)
 
 if(ATLAS_ENABLE_DATABASE)
     add_subdirectory(src/database)
