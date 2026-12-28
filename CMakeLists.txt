@@ -107,13 +107,18 @@ add_library(atlas_signal_processing STATIC
 )
 target_link_libraries(atlas_signal_processing PUBLIC atlas_core)
 
+add_library(atlas_geometry STATIC
+    src/geometry/geometry.cpp
+)
+target_link_libraries(atlas_geometry PUBLIC atlas_core)
+
 add_executable(atlas src/cli/main.cpp)
 target_link_libraries(atlas PRIVATE atlas_calculus atlas_numerical_methods atlas_statistics
-    atlas_optimization atlas_differential_equations atlas_signal_processing)
+    atlas_optimization atlas_differential_equations atlas_signal_processing atlas_geometry)
 
 set(ATLAS_LIBRARIES atlas_core atlas_math atlas_linear_algebra atlas_calculus
     atlas_numerical_methods atlas_statistics atlas_optimization
-    atlas_differential_equations atlas_signal_processing)
+    atlas_differential_equations atlas_signal_processing atlas_geometry)
 
 if(ATLAS_ENABLE_DATABASE)
     add_subdirectory(src/database)
