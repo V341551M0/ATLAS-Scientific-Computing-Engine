@@ -1,0 +1,56 @@
+# Build artifacts
+build/
+build-*/
+cmake-build-*/
+install/
+dist/
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+
+# Local dependencies and tooling
+.deps/
+.cache/
+.local/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Runtime state
+atlas_history
+atlas_config.json
+*.log
+*.pid
+
+# Local database state
+pgdata/
+*.sqlite
+*.db
+
+# Coverage and profiling
+*.gcda
+*.gcno
+*.gcov
+coverage/
+profiles/
+callgrind.out.*
+
+# OS
+.DS_Store
+Thumbs.db
