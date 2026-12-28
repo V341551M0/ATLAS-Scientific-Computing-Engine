@@ -65,6 +65,7 @@ target_link_libraries(atlas_math PUBLIC atlas_core)
 add_library(atlas_linear_algebra STATIC
     src/linear_algebra/vector.cpp
     src/linear_algebra/matrix.cpp
+    src/linear_algebra/decomposition.cpp
 )
 target_link_libraries(atlas_linear_algebra PUBLIC atlas_math)
 
