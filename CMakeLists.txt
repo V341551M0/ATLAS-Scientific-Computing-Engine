@@ -85,11 +85,16 @@ add_library(atlas_numerical_methods STATIC
 )
 target_link_libraries(atlas_numerical_methods PUBLIC atlas_linear_algebra)
 
+add_library(atlas_statistics STATIC
+    src/statistics/descriptive.cpp
+)
+target_link_libraries(atlas_statistics PUBLIC atlas_linear_algebra)
+
 add_executable(atlas src/cli/main.cpp)
-target_link_libraries(atlas PRIVATE atlas_calculus atlas_numerical_methods)
+target_link_libraries(atlas PRIVATE atlas_calculus atlas_numerical_methods atlas_statistics)
 
 set(ATLAS_LIBRARIES atlas_core atlas_math atlas_linear_algebra atlas_calculus
-    atlas_numerical_methods)
+    atlas_numerical_methods atlas_statistics)
 
 if(ATLAS_ENABLE_DATABASE)
     add_subdirectory(src/database)
