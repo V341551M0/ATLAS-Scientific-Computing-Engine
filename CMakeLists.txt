@@ -1,0 +1,70 @@
+cmake_minimum_required(VERSION 3.24)
+
+project(ATLAS
+    VERSION 0.1.0
+    DESCRIPTION "ATLAS Scientific Computing Engine"
+    LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+include(GNUInstallDirs)
+include(CTest)
+
+option(ATLAS_BUILD_TESTS "Build ATLAS tests" ON)
+option(ATLAS_ENABLE_DATABASE "Build PostgreSQL persistence support" ON)
+option(ATLAS_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+option(ATLAS_ENABLE_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
+
+add_library(atlas_options INTERFACE)
+target_compile_options(atlas_options INTERFACE
+    -Wall
+    -Wextra
+    -Wpedantic
+    -Wshadow
+    -Wnon-virtual-dtor
+    -Wcast-align
+    -Wunused
+    -Woverloaded-virtual
+    -Wnull-dereference
+    -Wdouble-promotion
+    $<$<BOOL:${ATLAS_WARNINGS_AS_ERRORS}>:-Werror>
+)
+target_compile_definitions(atlas_options INTERFACE
+    ATLAS_VERSION="${PROJECT_VERSION}"
+)
+if(ATLAS_ENABLE_SANITIZERS)
+    target_compile_options(atlas_options INTERFACE -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(atlas_options INTERFACE -fsanitize=address,undefined)
+endif()
+
+find_package(Threads REQUIRED)
+
+add_library(atlas_core STATIC
+    src/core/version.cpp
+)
+target_include_directories(atlas_core PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+)
+target_link_libraries(atlas_core PUBLIC atlas_options Threads::Threads)
+
+add_executable(atlas src/cli/main.cpp)
+target_link_libraries(atlas PRIVATE atlas_core)
+
+set(ATLAS_LIBRARIES atlas_core)
+
+if(ATLAS_ENABLE_DATABASE)
+    add_subdirectory(src/database)
+    list(APPEND ATLAS_LIBRARIES atlas_database)
+endif()
+
+if(ATLAS_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
+install(TARGETS atlas RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(DIRECTORY include/atlas DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
