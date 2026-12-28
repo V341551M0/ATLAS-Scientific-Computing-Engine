@@ -22,6 +22,7 @@ add_executable(atlas_tests
     unit/linear_algebra_vector_matrix_test.cpp
     unit/linear_algebra_decomposition_test.cpp
     unit/linear_algebra_systems_test.cpp
+    unit/linear_algebra_sparse_test.cpp
 )
 target_link_libraries(atlas_tests PRIVATE ${ATLAS_LIBRARIES} GTest::gtest_main)
 
