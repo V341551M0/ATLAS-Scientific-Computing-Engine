@@ -46,6 +46,8 @@ add_library(atlas_core STATIC
     src/core/version.cpp
     src/core/error.cpp
     src/core/format.cpp
+    src/core/logger.cpp
+    src/core/config.cpp
 )
 target_include_directories(atlas_core PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
