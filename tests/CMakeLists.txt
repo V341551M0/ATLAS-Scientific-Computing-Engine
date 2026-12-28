@@ -38,6 +38,7 @@ add_executable(atlas_tests
     unit/geometry_test.cpp
     unit/graph_test.cpp
     unit/simulation_test.cpp
+    unit/data_analysis_test.cpp
 )
 target_link_libraries(atlas_tests PRIVATE ${ATLAS_LIBRARIES} GTest::gtest_main)
 
