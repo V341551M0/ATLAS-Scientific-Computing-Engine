@@ -57,6 +57,8 @@ target_link_libraries(atlas_core PUBLIC atlas_options Threads::Threads)
 
 add_library(atlas_math STATIC
     src/math/elementary.cpp
+    src/math/complex.cpp
+    src/math/interval.cpp
 )
 target_link_libraries(atlas_math PUBLIC atlas_core)
 
