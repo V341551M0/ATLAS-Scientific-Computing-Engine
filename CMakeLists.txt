@@ -44,6 +44,7 @@ find_package(Threads REQUIRED)
 
 add_library(atlas_core STATIC
     src/core/version.cpp
+    src/core/error.cpp
 )
 target_include_directories(atlas_core PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
