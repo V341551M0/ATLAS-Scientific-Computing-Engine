@@ -98,6 +98,7 @@ target_link_libraries(atlas_optimization PUBLIC atlas_linear_algebra)
 
 add_library(atlas_differential_equations STATIC
     src/differential_equations/ode.cpp
+    src/differential_equations/pde.cpp
 )
 target_link_libraries(atlas_differential_equations PUBLIC atlas_linear_algebra)
 
