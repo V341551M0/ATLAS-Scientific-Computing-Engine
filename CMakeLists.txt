@@ -81,6 +81,7 @@ target_link_libraries(atlas_calculus PUBLIC atlas_linear_algebra)
 add_library(atlas_numerical_methods STATIC
     src/numerical_methods/roots.cpp
     src/numerical_methods/interpolation.cpp
+    src/numerical_methods/least_squares.cpp
 )
 target_link_libraries(atlas_numerical_methods PUBLIC atlas_linear_algebra)
 
